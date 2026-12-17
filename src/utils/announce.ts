@@ -20,11 +20,8 @@ export async function announceCollab(
 		avatarUrl: string;
 	},
 ) {
-	let imageUrl: string | undefined = undefined;
-	try {
-		const starterMessage = await rest.getMessage(threadId, threadId);
-		imageUrl = starterMessage?.attachments?.[0]?.url;
-	} catch {}
+	const starterMessage = await rest.getMessage(threadId, threadId);
+	const imageUrl = starterMessage?.attachments?.[0]?.proxyUrl;
 
 	await rest.sendMessage(ANNOUNCE_CHANNEL_ID, {
 		content: `<@&${ANNOUNCE_ROLE_ID}>`,

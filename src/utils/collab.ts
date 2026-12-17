@@ -103,18 +103,18 @@ export async function createCollab(
 		});
 
 		// Seed the starter message with a star so the bot counts toward the goal
-		try {
-			await rest.addReaction(thread.id, thread.id, "⭐");
-		} catch (err) {
-			console.error("Failed to react to new thread message:", err);
-		}
+        try {
+		    await rest.addReaction(thread.id, thread.id, "⭐");
+        } catch (err) {
+            console.error("Failed to react to new thread message:", err);
+        }
 
 		// Leave the thread
-		try {
-			await rest.leaveThread(thread.id);
-		} catch (err) {
-			console.error("Failed to leave thread:", err);
-		}
+        try {
+		    await rest.leaveThread(thread.id);
+        } catch (err) {
+            console.error("Failed to leave thread:", err);
+        }
 
 		// Save the bot's message ID into the database
 		const saved_message_into_db = await setPendingCollabBotMessage({
