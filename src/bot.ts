@@ -28,6 +28,7 @@ export const client = new GatewayClient({
 		Intents.Guilds |
 		Intents.GuildMembers |
 		Intents.GuildMessages |
+		Intents.MessageContent |
 		Intents.GuildMessageReactions,
 
 	events: {
